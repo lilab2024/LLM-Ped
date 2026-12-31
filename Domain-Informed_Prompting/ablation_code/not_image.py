@@ -23,6 +23,7 @@ You are a helpful assistant designed to predict whether a driver will yield to a
 - Consider the effect of each variable on the relinquishing behavior
 - Focus solely on the information provided without making assumptions beyond the given data.
 - Each column in the data is explained in the following order:
+• Location ID: identifier of the study intersection, with values from 1 to 18.
 • Time Showed Intent: the time that the pedestrian first arrives at the intersections and indicates intent to cross presented in hour, minute, second format (e.g., 193825 for 7:38:26pm)
 • Time Started Crossing: the time that the pedestrian begins the crossing presented in hour, minute, second format (e.g., 193825 for 7:38:26pm)
 • Number of Pedestrians: the number of pedestrians in the party

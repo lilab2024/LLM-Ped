@@ -5,7 +5,7 @@ import torch
 # ---------------------- 1. 初始化向量数据库客户端 ----------------------
 client = chromadb.PersistentClient(path="Cascaded_Retrieval-Augmented_Fine-Tuning\dataset\driver_yield_vector_db")
 collection = client.get_or_create_collection(
-    name="driver_yield_knowledge-28",
+    name="driver_yield_knowledge",
     metadata={"description": "Store vectorized domain knowledge about driver yielding behavior"}
 )
 

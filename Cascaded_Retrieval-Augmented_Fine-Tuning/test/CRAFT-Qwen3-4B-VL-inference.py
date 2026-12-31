@@ -28,7 +28,7 @@ device = "cuda"
 # 配置 RAG (保持不变)
 Embeddingmodel = SentenceTransformer('Cascaded_Retrieval-Augmented_Fine-Tuning/model/Qwen3-Embedding-0.6B')
 chroma_client = chromadb.PersistentClient(path="Cascaded_Retrieval-Augmented_Fine-Tuning/dataset/driver_yield_vector_db")
-collection = chroma_client.get_collection(name="driver_yield_knowledge-28")
+collection = chroma_client.get_collection(name="driver_yield_knowledge")
 
 # 4-bit 量化 (保持不变)
 bnb_config = BitsAndBytesConfig(
