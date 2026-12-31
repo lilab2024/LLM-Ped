@@ -25,7 +25,7 @@ Embeddingmodel = SentenceTransformer('Cascaded_Retrieval-Augmented_Fine-Tuning/m
 # 初始化Chroma客户端（只初始化1次）
 chroma_client = chromadb.PersistentClient(path="Cascaded_Retrieval-Augmented_Fine-Tuning/dataset/driver_yield_vector_db")  # 数据库文件存在本地
 # 加载已创建的collection（你的向量库名称，比如"driver_yielding"）
-collection = chroma_client.get_collection(name="driver_yield_knowledge-28")
+collection = chroma_client.get_collection(name="driver_yield_knowledge")
 
 
 # 4-bit 量化
