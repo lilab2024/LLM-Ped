@@ -122,7 +122,7 @@ for i in range(1,19):
             inp_emb = Embeddingmodel.encode(inp).tolist()
             rag_results = collection.query(
                 query_embeddings=[inp_emb],  # 传入inp的向量
-                n_results=10  # 返回top_k个最相似的文档
+                n_results=8  # 返回top_k个最相似的文档
                 )
             # print(rag_results.get("ids"))
             retrieved_docs = rag_results.get("documents", [[]])[0]  # 提取文档列表

@@ -77,6 +77,10 @@ road_surface_map = {
 
 
 #=====INSTRUCTION_PROMPT==================
+pre_yield= {
+    1:"1",
+    0:"0"
+} 
 
 instruction_text="""
 You are a helpful assistant designed to predict whether a driver will yield to a pedestrian at unsignalized intersections. Please predict whether the driver will yield to pedestrian(s).
@@ -191,15 +195,16 @@ for _, row in df.iterrows():
     alpaca_sample = {
         "instruction": instruction_text.strip(),
         "input": input_text.strip(),
-        "output":  "<think>\n</think>\n The answer is: "+str(row["target"])
+        "output": pre_yield[row["target"]],
+        "Location ID": row['Location ID']
     }
 
     alpaca_data.append(alpaca_sample)
 
 
 
-with open("Cascaded_Retrieval-Augmented_Fine-Tuning/dataset/train_dataset.json", "w", encoding="utf-8") as f:
+with open("./train_dataset.json", "w", encoding="utf-8") as f:
     json.dump(alpaca_data, f, ensure_ascii=False, indent=2)
 
 
-print("prompt design finishing")
+print("数据集已成功生成")

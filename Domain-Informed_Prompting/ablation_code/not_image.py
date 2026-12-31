@@ -95,7 +95,7 @@ Note: cells that are left empty are either not applicable (e.g., no vehicle to r
 • Pedestrian Mobility and Interaction Assessment.
     1. Drivers are more likely to yield to groups of pedestrians than to a single pedestrian.
     2. Pedestrians with strollers or children significantly increase the likelihood of yielding.
-    3. Pedestrians walking with a dog moderately increase yielding probability.
+    3. Drivers are less likely to yield to pedestrians walking with a dog than to pedestrians walking without a dog.
     4. Pedestrians using bikes or vehicles are associated with a lower probability of yielding.
     5. Mixed pedestrian groups generally receive higher yielding rates than single-mode users.
 
@@ -148,7 +148,7 @@ Step 1: Vehicle Attributes
 
 Step 2: Road Conditions
         "Opposite Direction Yield": 0 → no opposite direction vehicle
-        "Crossing Width (Major)": 63 → Wide, multi-lane crossing → harder for pedestrians to cross, lower yielding likelihood.
+        "Crossing Width (Major)": 63 → Wide crossing → associated with higher yielding likelihood.
         "Presence of Restaurants/ Bars": 1, "Presence of Parking Lots": 1 → Commercial area → slightly increases pedestrian visibility 
         "Dist. to Nearest Park": "0.53","Dist. to Nearest School": "4.4",
         Overall: Crossing Width (Major), Presence of Restaurants/Bars, Dist. to nearest school, Presence of parking lots and Dist. to nearest park are the main influencing factors in road attributes. Although the road width is relatively wide and there are Restaurants/Bars, there are parking lots, and the road is relatively close to the school and park. Judge to slightly reduce the yield rate.
@@ -165,7 +165,7 @@ Step 4: "Time Started Crossing (Foxtrot)": "201047",
         "Markings": U → Unmarked crosswalk 
         Overall: At night, there are no signs and no sidewalks, and the weather is not rainy, reducing the yield rate.
 
-Step 5: result: False, reson:From the perspective of main factors, it is impossible to judge the impact of speed and non-yielding of object vehicles on yielding. Although the road is wider and there are parking lots, these factors increase the yield rate, but the proximity to schools and parks, and the existence of parking Spaces reduce the yield rate. Considering pedestrian factors and other factors, it is judged that the driver will not yield.
+Step 5: result: False, reson:From the perspective of main factors, it is impossible to judge the impact of speed and non-yielding of object vehicles on yielding. A wider crossing is associated with higher yielding, while nearby parking lots are associated with lower yielding; shorter distances to schools and parks are associated with higher yielding. Considering pedestrian factors and other factors, it is judged that the driver will not yield.
 
 As a simple example, the above requires to analyze the impact of the provided data on the driver's behavior according to the prompts of relevant field information and your reasoning of various attributes, and deduce the results and reasons according to the provided thinking guidance steps.
 

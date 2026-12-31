@@ -6,11 +6,11 @@ LLM-Ped is a research codebase for predicting whether a driver will yield to ped
 
 The code includes:
 
-- **Prompt for GPT-4o/GPT-4o mini**: including relevant domain knowledge, structured thinking guidance, few-shot prompting, and multimodal prompting with intersection images.
+- **Prompt for GPT-4o/GPT-4o mini**: including relevant domain knowledge, structured thinking guidance, one-shot prompting, and multimodal prompting with intersection images.
 
-- **Prompt for DeepSeek-V3/DeepSeek-R1**: including relevant domain knowledge, structured thinking guidance, and few-shot prompting.
+- **Prompt for DeepSeek-V4-Pro/DeepSeek-V4.1-Flash**: including relevant domain knowledge, structured thinking guidance, and one-shot prompting.
 
-- **CRAFT**: a two-stage fine-tuning framework that adapts compact open-source language models, specifically **Qwen3-4B** and **Qwen3.5-4B**, to driver-yielding prediction.
+- **CRAFT**: a two-stage fine-tuning framework that adapts compact open-source language models, specifically **Qwen3-4B** and **Qwen3-4B-VL**, to driver-yielding prediction.
 
 
 
