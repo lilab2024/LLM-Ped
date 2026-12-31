@@ -18,17 +18,13 @@ os.environ["CUDA_VISIBLE_DEVICES"] = "0,1"
 
 # 模型路径
 
-base_model_path = "Cascaded_Retrieval-Augmented_Fine-Tuning/model/Qwen3.5-4B-CRAFT-stage1"
-lora_path="Cascaded_Retrieval-Augmented_Fine-Tuning/train/checkpoint/Qwen3.5-4B-sft/checkpoint-350"
+base_model_path = "../model/Qwen3-4B-VL"
+lora_path = "../train/checkpoint/baselora-Qwen3-4B-VL/checkpoint-700"
 
-IMAGE_ROOT_DIR = "LR_and_GLLM/image" 
-
+domain_shot="../train/prompt_domain.txt"
+IMAGE_ROOT_DIR = "../../Domain-Informed_Prompting/image" 
 device = "cuda"
 
-# 配置 RAG (保持不变)
-Embeddingmodel = SentenceTransformer('Cascaded_Retrieval-Augmented_Fine-Tuning/model/Qwen3-Embedding-0.6B')
-chroma_client = chromadb.PersistentClient(path="Cascaded_Retrieval-Augmented_Fine-Tuning/dataset/driver_yield_vector_db")
-collection = chroma_client.get_collection(name="driver_yield_knowledge-28")
 
 # 4-bit 量化 (保持不变)
 bnb_config = BitsAndBytesConfig(
@@ -40,7 +36,7 @@ bnb_config = BitsAndBytesConfig(
 
 # ======================= 2. 加载多模态模型 =======================
 
-tokenizer_path="Cascaded_Retrieval-Augmented_Fine-Tuning/model/Qwen3-4B-VL"
+tokenizer_path="../model/Qwen3-4B-VL"
 
 processor = Qwen3VLProcessor.from_pretrained(
     tokenizer_path, 
@@ -60,14 +56,8 @@ model.eval()
 
 
 
-def load_image_by_input(input_text):
 
-    location_id_pattern = re.compile(r"Location ID:\s*(\d+)")
-    match = location_id_pattern.search(input_text)
-    if not match:
-        raise ValueError(f"未找到 Location ID: {input_text[:50]}...")
-    loc_id = match.group(1)
-    
+def load_image_by_input(loc_id):
     image_path = os.path.join(IMAGE_ROOT_DIR, f"Slide{loc_id}.png")
     try:
         image = Image.open(image_path).convert('RGB')
@@ -76,12 +66,17 @@ def load_image_by_input(input_text):
         raise FileNotFoundError(f"图片不存在: {image_path}")
 
 
-
+with open(domain_shot, "r", encoding="utf-8") as f:
+    domain_shot_data = f.read()
 
 
 #+"analyze step by step and finally provide the answer along with the reasons."
 #\n\nRelevant Domain Knowledge that can help you make better predictions.\nAnalyze step by step and finally provide the answer along with the reasons\n
 def build_vl_prompt(instruction, inp, image):
+    """
+    构建 Qwen3-VL 标准的多模态 Chat 格式
+    注意：这里 image 对象暂时只用于占位，实际在 generate 时传入 processor
+    """
     messages = [
         {
             "role": "system",
@@ -103,21 +98,28 @@ def build_vl_prompt(instruction, inp, image):
     )
     return prompt
 
+
+
 def generate_answer(vl_prompt, image):
+    """
+    多模态生成：传入文本 Prompt 和 PIL Image 对象
+    """
+
     inputs = processor(
         text=vl_prompt,
-        # images=image,
+        images=image,
         return_tensors="pt"
     ).to(device)
+
 
     with torch.no_grad():
         outputs = model.generate(
             **inputs,
             max_new_tokens=2048,  
             do_sample=True,
-            temperature=1.0,
-            top_p=1.0,
-            top_k=40,
+            temperature=0.7,
+            top_p=0.8,
+            top_k=20,
             repetition_penalty=1.0
         )
     
@@ -136,7 +138,7 @@ Step 5: Result and reson.
 
 #Analyze step by step and finally provide the answer along with the reasons\n.
 for i in range(1, 19):
-    output_csv = f"Cascaded_Retrieval-Augmented_Fine-Tuning/test/result/CRAFT-Qwen3.5B/output{i}.csv"
+    output_csv = f"Cascaded_Retrieval-Augmented_Fine-Tuning/test/result/baselora-Qwen3-4B-VL/output{i}.csv"
     test_file = f"Cascaded_Retrieval-Augmented_Fine-Tuning/dataset/test_dataset/location_{i}.json"
     
     with open(test_file, "r", encoding="utf-8") as f:
@@ -149,20 +151,12 @@ for i in range(1, 19):
             instruction = item["instruction"]
             inp = item["input"]
            
-            image = load_image_by_input(inp)
+            image = load_image_by_input(item["Location ID"])
  
-            inp_emb = Embeddingmodel.encode(inp).tolist()
-            rag_results = collection.query(
-                    query_embeddings=[inp_emb],
-                    n_results=8
-                )
-            retrieved_docs = rag_results.get("documents", [[]])[0]
-            doc_parts = [f"{doc}" for doc in retrieved_docs]
-                
-            rag_begin = "\n\n### Relevant Domain Knowledge that can help you make better predictions.Analyze step by step and finally provide the answer along with the reasons\n."    
-            rag_context = rag_begin + "\n".join(doc_parts)
 
-            augmented_instr = instruction +rag_context
+
+            # # 组装最终的 Instruction
+            augmented_instr = instruction+domain_shot_data
             augmented_instr += cot
 
             prompt = build_vl_prompt(augmented_instr, inp, image)

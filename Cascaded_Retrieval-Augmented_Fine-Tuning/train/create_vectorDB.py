@@ -139,7 +139,7 @@ driver_yield_knowledge = [
     },
     {
         "id": "ped_interact_003",
-        "content": "Pedestrians walking with a dog moderately increase the likelihood of driver yielding during intersection interactions"
+        "content": "Drivers are less likely to yield to pedestrians walking with a dog than to pedestrians walking without a dog"
     },
     {
         "id": "ped_interact_004",

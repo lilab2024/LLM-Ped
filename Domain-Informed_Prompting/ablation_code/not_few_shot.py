@@ -96,7 +96,7 @@ Note: cells that are left empty are either not applicable (e.g., no vehicle to r
 • Pedestrian Mobility and Interaction Assessment.
     1. Drivers are more likely to yield to groups of pedestrians than to a single pedestrian.
     2. Pedestrians with strollers or children significantly increase the likelihood of yielding.
-    3. Pedestrians walking with a dog moderately increase yielding probability.
+    3. Drivers are less likely to yield to pedestrians walking with a dog than to pedestrians walking without a dog.
     4. Pedestrians using bikes or vehicles are associated with a lower probability of yielding.
     5. Mixed pedestrian groups generally receive higher yielding rates than single-mode users.
 
